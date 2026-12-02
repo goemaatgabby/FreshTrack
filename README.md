@@ -1,61 +1,67 @@
 # FreshTrack — Grocery Expiration Tracker
 
-## Project Description
+A Python Data Structures final project that helps users organize groceries and identify foods expiring soon.
 
-FreshTrack is a Python application designed to help users organize their groceries and keep track of expiration dates. The goal is to reduce food waste by making it easier to identify which groceries need to be used before they expire.
+## Sprint 3 — What's new
 
-This project is being developed for my Data Structures final project.
+- **Custom hash table** in `GroceryHashTable.py`: stores grocery items by unique ID using separate chaining; resizes as the inventory grows.
+- **Custom binary min-heap** in `ExpirationMinHeap.py`: keeps the earliest expiration date at the top and powers the expiration filter.
+- **Insertion sort written from scratch** in `SortingAlgorithms.py`: alphabetizes grocery names using no built-in sorting algorithm.
+- **Inventory coordinator** in `GroceryInventory.py`: updates the hash table and heap together when adding or removing groceries.
+- **Updated Tkinter GUI** in `FreshTrackGUI.py`: adds `Sort A-Z`, `Expiring Within 7 Days`, and `Delete Selected` buttons alongside the existing add, search, and show-all actions.
+- **Unit tests** in `test_freshtrack.py`: checks input validation, collision handling, sorting, heap ordering, and inventory integration.
 
-## Planned Features
+## Files
 
-- Add grocery items with names, quantities, and expiration dates.
-- Search for grocery items in the inventory.
-- View groceries that are approaching their expiration dates.
-- Sort grocery items alphabetically.
-- Remove groceries from the inventory.
-- Use a graphical user interface (GUI) for easier interaction.
+| File | Description | Sprint 3 action |
+|---|---|---|
+| `GroceryItem.py` | Grocery item class with date and input validation | Updated from Sprint 1 |
+| `GroceryHashTable.py` | Custom hash table | New |
+| `ExpirationMinHeap.py` | Custom min-heap | New |
+| `SortingAlgorithms.py` | Manual insertion sort | New |
+| `GroceryInventory.py` | Connects structures to UI | New |
+| `FreshTrackGUI.py` | User interface | Updated from Sprint 2 |
+| `main.py` | Launches GUI | Same role as Sprint 2 |
+| `test_freshtrack.py` | Automated unit tests | New |
 
-## Data Structures and Algorithms
+## Requirements
 
-FreshTrack will implement the following:
+Python 3.9 or newer, with Tkinter (normally bundled on Windows). No third-party packages required.
 
-**Hash Table:** Stores grocery items and allows users to search for them efficiently.
+## Run in Visual Studio Code
 
-**Min-Heap:** Organizes grocery items by expiration date so items expiring soonest can be identified quickly.
+Open this folder in VS Code and use a terminal:
 
-**Insertion Sort:** Sorts grocery items alphabetically by name.
+```bash
+python main.py
+```
 
-These data structures and the sorting algorithm will be implemented in Python as part of the project.
+Or on Windows, if needed: `py main.py`.
 
-## Technologies
+Run the automated tests:
 
-- Python
-- Tkinter for the graphical user interface
-- GitHub for version control
-- Visual Studio Code for development
+```bash
+python -m unittest -v test_freshtrack.py
+```
 
-## Project Timeline
+## Manual GUI tests
 
-### Sprint 1: Planning and Classes
-Create the initial GroceryItem class, implement the hash table and min-heap, and begin unit testing.
+1. Add `Milk` with quantity `1` and expiration `2026-12-04`.
+2. Add `Bread` with quantity `2` and expiration `2026-12-06`.
+3. Add `Apples` with quantity `5` and expiration `2026-12-20`.
+4. Click `Sort A-Z`. The names should appear Apples, Bread, Milk.
+5. Click `Expiring Within 7 Days`. Results depend on today's date; already-expired items are also included.
+6. Search for `milk`. The matching grocery should display.
+7. Enter invalid values (blank name, quantity 0, date `2026-02-30`) and verify error messages.
+8. Select a grocery, click `Delete Selected`, then check that it is gone from search and expiration results.
 
-### Sprint 2: GUI Development
-Develop the Tkinter interface and connect it to the grocery inventory.
+## Current limitations and Sprint 4
 
-### Sprint 3: Sorting and Expiration Tracking
-Implement insertion sort and complete the expiration tracking features.
+- Inventory is stored **in memory**; closing the program clears the items. File save/load would be a possible future feature.
+- The hash table provides average-case efficient lookup **by ID**; partial name search scans entries.
+- Removing an arbitrary ID from the min-heap scans for that ID before restoring heap order.
+- Sprint 4 can add persistence, polish the interface, expand tests, and prepare the final video/report.
 
-### Sprint 4: Final Testing and Presentation
-Test the application, correct errors, complete documentation, and prepare the final presentation.
+## GitHub commit
 
-## Current Progress
-
-**Sprint 1 — In Progress**
-
-- Project topic and requirements identified.
-- Data structures and sorting algorithm selected.
-- Initial project files and class development underway.
-
-## Future Improvements
-
-Future versions of FreshTrack could include notifications for expiring groceries, grocery categories, and options to save inventory data between sessions.
+Suggested commit message: `Sprint 3: Add hash table, min-heap, insertion sort and expiration tracking`
